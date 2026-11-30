@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RealTime Chat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>RealTime Chat</h1>
+            <span id="status">Disconnected</span>
+        </header>
+
+        <section id="login">
+            <input id="username" maxlength="20" placeholder="Enter username">
+            <button id="joinBtn">Join Chat</button>
+        </section>
+
+        <main id="chat" hidden>
+            <aside>
+                <h3>Online Users</h3>
+                <ul id="users"></ul>
+            </aside>
+
+            <section class="conversation">
+                <div id="messages"></div>
+                <div class="controls">
+                    <select id="recipient">
+                        <option value="">Everyone (Group)</option>
+                    </select>
+                    <div class="send-row">
+                        <input id="message" maxlength="1000" placeholder="Type a message...">
+                        <button id="sendBtn">Send</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
