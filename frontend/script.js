@@ -5,7 +5,7 @@ const login = document.getElementById("login");
 const chat = document.getElementById("chat");
 const usernameInput = document.getElementById("username");
 const joinBtn = document.getElementById("joinBtn");
-const status = document.getElementById("status");
+const connectionStatus = document.getElementById("status");
 const messages = document.getElementById("messages");
 const usersList = document.getElementById("users");
 const recipient = document.getElementById("recipient");
@@ -62,17 +62,17 @@ function joinChat() {
     );
 
     joinBtn.disabled = true;
-    status.textContent = "Connecting...";
+    connectionStatus.textContent = "Connecting...";
 
     socket.onopen = () => {
-        status.textContent = "Connected";
-        status.style.color = "#70e090";
+        connectionStatus.textContent = "Connected";
+        connectionStatus.style.color = "#70e090";
         login.style.display = "none";
         chat.style.display = "grid";
         joinBtn.disabled = true;
         messageInput.focus();
     };
-
+ 
     socket.onmessage = event => {
         const data = JSON.parse(event.data);
 
@@ -92,13 +92,13 @@ function joinChat() {
     };
 
     socket.onerror = () => {
-        status.textContent = "Connection error";
+        connectionStatus.textContent = "Connection error";
         joinBtn.disabled = false;
     };
 
     socket.onclose = () => {
-        status.textContent = "Disconnected";
-        status.style.color = "#ff7777";
+        connectionStatus.textContent = "Disconnected";
+        connectionStatus.style.color = "#ff7777";
         joinBtn.disabled = false;
     };
 }
