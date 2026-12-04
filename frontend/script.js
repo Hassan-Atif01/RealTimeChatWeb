@@ -1,5 +1,5 @@
 
-const SERVER_URL = "ws://127.0.0.1:8000/ws";
+const SERVER_URL = "wss://realtimechatweb-production.up.railway.app/ws";
 
 const login = document.getElementById("login");
 const chat = document.getElementById("chat");
